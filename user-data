@@ -7,7 +7,7 @@ autoinstall:
   late-commands:
     # The lvm layout's default sizing-policy ("scaled") only gives the root LV
     # about half the volume group (capped at 100G on disks >= 200G). Grow it to
-    # 90% of the VG, leaving the rest as free extents for snapshots/new LVs.
+    # 80% of the VG, leaving the rest as free extents for snapshots/new LVs.
     - curtin in-target --target=/target -- lvextend -l 80%VG /dev/ubuntu-vg/ubuntu-lv
     - curtin in-target --target=/target -- resize2fs /dev/ubuntu-vg/ubuntu-lv
     # files for the first boot setup (see runcmd below)
