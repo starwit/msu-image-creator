@@ -2,6 +2,23 @@
 
 This software creates an Ubuntu server base image, to be used on MSU embedded devices that are developed in cooperation with [Gerhartl](https://www.gerhartl.de/en/homepage/)
 
+## What the image does
+
+Booting a device from the USB stick installs and sets it up completely, without any input:
+
+- **Wipes the disk** and installs Ubuntu Server 26.04 (LVM, root volume uses 80% of the disk).
+- **Creates the main user** with the name and password set during the build. SSH login with password is enabled.
+- **Sets basic system settings:** German keyboard, English language, timezone Europe/Berlin.
+- **Installs updates** (security updates and all package upgrades) and a few tools (e.g. `vim`, `tmux`, `git`, `jq`, `curl`).
+- **Sets the hostname** to `msu-<project name>-init`.
+- **Connects to the VPN (Tailscale)**, so the device can be reached remotely. The auth key is deleted from the device afterwards.
+- **Installs Kubernetes (K3s)** and lets the main user run `kubectl` without sudo.
+- **Enables the Intel GPU** for applications running in K3s.
+- **Pre-downloads the application images** (SAE components and extra images), so applications start without a long download later.
+- **Shows the result** on the screen: `SETUP SUCCESSFUL` or `SETUP FAILED`, with simple instructions for checking the device.
+
+For the technical details see [What happens on the device](#what-happens-on-the-device).
+
 ## Creating an image
 
 Script [create_autoinstall_image.sh](create_autoinstall_image.sh) downloads Ubuntu Server 26.04 and builds an autoinstall ISO from it. The project name (from which the hostname is generated), user and Tailscale key are built into the ISO, so you create one ISO per project.
